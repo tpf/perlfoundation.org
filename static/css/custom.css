@@ -497,11 +497,8 @@ main:focus-visible { outline: none; }
 .sponsor-logo.bronze { height: 110px; flex: 0 0 200px; }
 .sponsor-logo.bronze img { height: 44px; }
 
-/* Hairlines come from each card's right/bottom border plus the grid's top/left
-   border, not from a coloured gap, so an incomplete last row leaves page
-   background rather than a block of --rule. */
-.in-kind-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-top: 1rem; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
-.in-kind-sponsor { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.in-kind-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1px; margin-top: 1rem; background: var(--rule); border: 1px solid var(--rule); }
+.in-kind-sponsor { background: var(--bg); padding: 20px; display: flex; flex-direction: column; gap: 16px; }
 .in-kind-sponsor .sponsor-logo-container { background: #fff; padding: 8px; height: 52px; max-width: 140px; display: flex; align-items: center; justify-content: center; }
 .in-kind-sponsor .sponsor-logo-container img { height: 26px; width: auto; max-width: 100%; object-fit: contain; }
 .in-kind-sponsor .sponsor-info h4 { margin: 0 0 .4em; font-size: 18px; font-weight: 700; text-transform: uppercase; }
