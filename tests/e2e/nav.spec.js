@@ -65,10 +65,25 @@ test.describe('Desktop mega-menu', () => {
     await expect(page.locator('.site-header')).not.toHaveClass(/is-open/);
   });
 
+  // Enter on an open item reaches the same click handler, so it must toggle, not navigate.
+  test('Enter on an open nav item closes the menu without navigating', async ({ page }) => {
+    const about = page.locator('.site-header__navitem[data-section="about"]');
+    await about.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.site-header')).toHaveClass(/is-open/);
+
+    // The first Enter moved focus into the panel.
+    await about.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.site-header')).not.toHaveClass(/is-open/);
+    await expect(page).toHaveURL(/\/$/);
+  });
+
   // Hover already opened the panel, so the click must follow the link (#64).
   test('a mouse click on a section item navigates, even from another open section', async ({ page }) => {
-    await page.locator('.site-header__navitem[data-section="sponsors"]').hover();
-    await expect(page.locator('.site-header')).toHaveClass(/is-open/);
+    const sponsors = page.locator('.site-header__navitem[data-section="sponsors"]');
+    await sponsors.hover();
+    await expect(sponsors).toHaveAttribute('aria-expanded', 'true');
 
     await page.locator('.site-header__navitem[data-section="about"]').click();
     await expect(page).toHaveURL(/\/about\.html$/);
@@ -77,10 +92,14 @@ test.describe('Desktop mega-menu', () => {
   test.describe('with touch', () => {
     test.use({ hasTouch: true });
 
-    test('the first tap on a section item opens its panel instead of navigating', async ({ page }) => {
-      await page.locator('.site-header__navitem[data-section="about"]').tap();
-      await expect(page.locator('.site-header')).toHaveClass(/is-open/);
+    test('the first tap opens a section and the second follows its link', async ({ page }) => {
+      const about = page.locator('.site-header__navitem[data-section="about"]');
+      await about.tap();
+      await expect(about).toHaveAttribute('aria-expanded', 'true');
       await expect(page).toHaveURL(/\/$/);
+
+      await about.tap();
+      await expect(page).toHaveURL(/\/about\.html$/);
     });
   });
 });

@@ -62,7 +62,8 @@
         });
         item.addEventListener('click', function (e) {
           var expanded = header.classList.contains('is-open') && item.getAttribute('aria-expanded') === 'true';
-          // A pointer click (detail > 0) on an open item follows its link; keyboard Enter (detail 0) toggles.
+          // A pointer click on an open item follows its link; keyboard
+          // Enter reports detail 0, so it still toggles.
           if (expanded && e.detail > 0) { return; }
           e.preventDefault();
           if (expanded) {
