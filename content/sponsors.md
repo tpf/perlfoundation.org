@@ -65,6 +65,8 @@ As well as our financial sponsors and donors, the Foundation is supported by man
 
 {{< in-kind-sponsor name="Trans-Formed Media, LLC" description="Supporting the board seat of Ruth Holloway." >}}
 
+{{< in-kind-sponsor name="Two Sigma" url="https://www.twosigma.com/" description="Supporting the volunteer work of Makoto Nozaki with an annual grant to the Foundation, now in its tenth year." >}}
+
 {{< in-kind-sponsor name="WebPros" url="https://www.webpros.com/" image="webpros.svg" description="Supporting the board seat of Todd Rinaldo." >}}
 
 {{% /in-kind-grid %}}
