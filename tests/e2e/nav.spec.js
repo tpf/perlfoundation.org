@@ -147,3 +147,18 @@ test.describe('Desktop /download link', () => {
     expect(fits).toBe(true);
   });
 });
+
+// Hugo renders an alias as a meta-refresh stub to the absolute baseURL, so a
+// nav link to one bounces local builds to production.
+test('header and breadcrumb links do not point at alias redirects', async ({ page, request }) => {
+  await page.goto('/how-do-sponsors-benefit.html');
+  const hrefs = await page
+    .locator('.site-header a[href^="/"], nav.breadcrumb a[href^="/"]')
+    .evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+  const offenders = [];
+  for (const href of new Set(hrefs)) {
+    const body = await (await request.get(href)).text();
+    if (/http-equiv=["']?refresh/i.test(body)) offenders.push(href);
+  }
+  expect(offenders).toEqual([]);
+});

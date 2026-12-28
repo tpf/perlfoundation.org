@@ -103,7 +103,7 @@ weight = 18
 
 [[main]]
 name = "Sponsors"
-url = "/our-donors.html"
+url = "/our-sponsors.html"
 weight = 8
 identifier = "sponsors"
 hasChildren = true
@@ -111,7 +111,7 @@ hasChildren = true
 [[main]]
 parent = "sponsors"
 name = "Our Sponsors"
-url = "/our-donors.html"
+url = "/our-sponsors.html"
 weight = 2
 
 [[main]]
@@ -156,7 +156,7 @@ weight = 8
 [[main]]
 parent = "grants"
 name = "Community grant proposals"
-url = "/how-to-write-a-proposal.html"
+url = "/proposing-a-community-grant.html"
 weight = 10
 
 [[main]]

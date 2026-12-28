@@ -50,11 +50,11 @@ Perl and Raku communities, and the companies and developers
 that use these languages in their software and processes. As
 the grants bring about enhancements to the languages and
 their ecosystems,
-[those companies who provide sponsorship](our-donors.html) also gain satisfaction that they have directly
+[those companies who provide sponsorship](our-sponsors.html) also gain satisfaction that they have directly
 contributed to the improvement of the Perl and Raku
 languages (while reaping the tax benefits of their
 donation).
 
 Ready to dive in and help out? Choose
 your idea,
-[learn how to write a proposal](how-to-write-a-proposal.html), and get busy!
+[learn how to write a proposal](proposing-a-community-grant.html), and get busy!
