@@ -14,10 +14,10 @@
     var header = document.querySelector('.site-header');
 
     // ---- Desktop nav: each item is a real link to its section landing page
-    // (works with no JS). We enhance it into a disclosure: hover previews the
-    // section; activating (click / Enter / Space) opens it and moves focus into
-    // the panel. We do NOT open on plain focus, so keyboard users can Tab across
-    // all nav items and reach every control. ----
+    // (works with no JS). We enhance it into a disclosure: mouse hover opens the
+    // section and a mouse click follows the link; Enter or a first tap opens it
+    // and moves focus into the panel. We do NOT open on plain focus, so keyboard
+    // users can Tab across all nav items and reach every control. ----
     if (header) {
       var bar = header.querySelector('.site-header__bar');
       var mega = header.querySelector('#megamenu');
@@ -56,10 +56,16 @@
 
       navItems.forEach(function (item) {
         var section = item.getAttribute('data-section');
-        item.addEventListener('mouseenter', function () { openSection(section); });
+        // Mouse only: a touch tap must not hover-open, or its click would see an open panel.
+        item.addEventListener('pointerenter', function (e) {
+          if (e.pointerType === 'mouse') { openSection(section); }
+        });
         item.addEventListener('click', function (e) {
+          var expanded = header.classList.contains('is-open') && item.getAttribute('aria-expanded') === 'true';
+          // A pointer click (detail > 0) on an open item follows its link; keyboard Enter (detail 0) toggles.
+          if (expanded && e.detail > 0) { return; }
           e.preventDefault();
-          if (header.classList.contains('is-open') && item.getAttribute('aria-expanded') === 'true') {
+          if (expanded) {
             closeMenu(false);
           } else {
             openSection(section);

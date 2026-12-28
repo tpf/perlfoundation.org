@@ -55,7 +55,7 @@ test.describe('Desktop mega-menu', () => {
 
   test('clicking outside closes the menu', async ({ page }) => {
     const about = page.locator('.site-header__navitem[data-section="about"]');
-    // Open via keyboard: a real mouse click would hover-open then toggle shut.
+    // Open via keyboard: a real mouse click would navigate away.
     await about.focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('.site-header')).toHaveClass(/is-open/);
@@ -63,6 +63,25 @@ test.describe('Desktop mega-menu', () => {
     // A heading in the main content is outside the header and not a link.
     await page.locator('main#main h1, main#main h2').first().click();
     await expect(page.locator('.site-header')).not.toHaveClass(/is-open/);
+  });
+
+  // Hover already opened the panel, so the click must follow the link (#64).
+  test('a mouse click on a section item navigates, even from another open section', async ({ page }) => {
+    await page.locator('.site-header__navitem[data-section="sponsors"]').hover();
+    await expect(page.locator('.site-header')).toHaveClass(/is-open/);
+
+    await page.locator('.site-header__navitem[data-section="about"]').click();
+    await expect(page).toHaveURL(/\/about\.html$/);
+  });
+
+  test.describe('with touch', () => {
+    test.use({ hasTouch: true });
+
+    test('the first tap on a section item opens its panel instead of navigating', async ({ page }) => {
+      await page.locator('.site-header__navitem[data-section="about"]').tap();
+      await expect(page.locator('.site-header')).toHaveClass(/is-open/);
+      await expect(page).toHaveURL(/\/$/);
+    });
   });
 });
 
