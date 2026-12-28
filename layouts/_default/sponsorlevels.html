@@ -31,7 +31,7 @@
 {{- $heroSub := replaceRE `(?s)^.*?</h2>\s*<p>(.*?)</p>.*$` "$1" $heroSec -}}
 {{- $heroIntro := replaceRE `(?s)^.*?</h2>\s*<p>.*?</p>\s*(<p>.*?</p>).*$` "$1" $heroSec -}}
 <header class="page-hero sponsorlevels-hero">
-  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ "/our-donors.html" | relURL }}">/sponsors</a> / how-do-sponsors-benefit</nav>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ "/our-sponsors.html" | relURL }}">/sponsors</a> / how-do-sponsors-benefit</nav>
   <h1 class="display-h1 display-h1--short sponsorlevels-hero__h1">{{ .Title }}</h1>
   <div class="sponsorlevels-hero__grid">
     <div>

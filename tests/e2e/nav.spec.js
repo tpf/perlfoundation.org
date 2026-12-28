@@ -147,3 +147,30 @@ test.describe('Desktop /download link', () => {
     expect(fits).toBe(true);
   });
 });
+
+// Hugo renders an alias as a meta-refresh stub to the absolute baseURL, so an
+// internal link to one bounces local builds to production.
+test.describe('Internal links', () => {
+  for (const path of ['/how-do-sponsors-benefit.html', '/grants.html']) {
+    test(`header, breadcrumb, body and footer links on ${path} do not point at alias redirects`, async ({ page, request }) => {
+      await page.goto(path);
+      // The header always has links; make sure the body still contributes some.
+      await expect(page.locator('main a[href]').first()).toBeAttached();
+      const { origin } = new URL(page.url());
+      const hrefs = await page
+        .locator('.site-header a[href], nav.breadcrumb a[href], main a[href], footer a[href]')
+        .evaluateAll((links) => links.map((a) => a.href));
+      // Same-origin only: drops off-site links, and mailto:/tel: (origin "null").
+      const internal = [...new Set(
+        hrefs.filter((h) => new URL(h).origin === origin).map((h) => h.split('#')[0]),
+      )];
+
+      const offenders = [];
+      for (const href of internal) {
+        const body = await (await request.get(href)).text();
+        if (/http-equiv=["']?refresh/i.test(body)) offenders.push(href);
+      }
+      expect(offenders, `alias links on ${path}`).toEqual([]);
+    });
+  }
+});
