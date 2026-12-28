@@ -50,7 +50,7 @@ This file tracks what is **done** and what is **still open**.
 
 ### Minor
 - [ ] Site `title` defined twice with different values (`hugo.toml` vs `languages.en.toml`)
-- [ ] Dead Blowfish param blocks in `params.toml`
+- [x] Dead Blowfish param blocks in `params.toml`
 - [ ] Missing `twitter:title` / `twitter:description`
 - [ ] Missing favicon `<link>` tags
 - [ ] No `noindex` escape hatch (front-matter opt-out)
