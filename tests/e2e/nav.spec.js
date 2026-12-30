@@ -76,6 +76,7 @@ test.describe('Desktop mega-menu', () => {
     await about.focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('.site-header')).not.toHaveClass(/is-open/);
+    await expect(about).toHaveAttribute('aria-expanded', 'false');
     await expect(page).toHaveURL(/\/$/);
   });
 
@@ -96,6 +97,8 @@ test.describe('Desktop mega-menu', () => {
       const about = page.locator('.site-header__navitem[data-section="about"]');
       await about.tap();
       await expect(about).toHaveAttribute('aria-expanded', 'true');
+      // Only the toggle path moves focus, so this fails if the tap navigated.
+      await expect(page.locator('#megamenu-about a').first()).toBeFocused();
       await expect(page).toHaveURL(/\/$/);
 
       await about.tap();
